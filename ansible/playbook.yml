@@ -1,0 +1,14 @@
+- name: Deploy to Tomcat
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Copy WAR file to Tomcat
+      copy:
+        src: /var/snap/jenkins/5022/workspace/MavenAnsibleWebApp2/target/MavenAnsibleWebApp2.war
+        dest: /opt/tomcat/webapps/MavenAnsibleWebApp2.war
+
+    - name: Restart Tomcat
+      systemd:
+        name: tomcat
+        state: restarted
